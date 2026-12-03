@@ -98,33 +98,26 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 500; letter-spacing: 0.01em
 
 /* Hero */
 .hero {
-  position: relative;
   display: flex;
-  align-items: flex-end;
-  height: 640px;
+  flex-direction: column;
+  align-items: center;
+  background: var(--onyx);
   color: var(--ivory);
-  padding: 3.5rem 2rem;
-  overflow: hidden;
+  padding: 3rem 2rem 3.2rem;
 }
 .hero-bg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
+  width: min(340px, 78vw);
+  aspect-ratio: 4 / 5;
   object-fit: cover;
-  object-position: center 12%;
-  z-index: 0;
+  object-position: center 10%;
+  border-radius: 2px;
+  outline: 1px solid rgba(63,193,240,0.55);
+  outline-offset: 10px;
+  margin-bottom: 2.2rem;
 }
-.hero-scrim {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, rgba(11,11,10,0) 0%, rgba(11,11,10,0.05) 42%, rgba(11,11,10,0.75) 62%, rgba(11,11,10,0.94) 100%);
-  z-index: 1;
-}
+.hero-scrim { display: none; }
 
 .hero-inner {
-  position: relative;
-  z-index: 2;
   max-width: 700px;
   margin: 0 auto;
   width: 100%;
@@ -495,8 +488,7 @@ section { padding: 4.5rem 2rem; }
 
 /* Responsive */
 @media (max-width: 900px) {
-  .hero { height: auto; min-height: 620px; padding: 3.2rem 1.6rem 2.6rem; }
-  .hero-bg { object-position: center 8%; }
+  .hero { padding: 2.6rem 1.6rem 2.6rem; }
   .main-nav {
     display: none;
     position: absolute;
